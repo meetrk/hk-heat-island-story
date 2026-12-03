@@ -129,6 +129,32 @@ html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font-fa
 .take .t{font:300 46px/1.25 var(--serif)}
 .take .t b{font-weight:500}
 /* methods */
+#s-sat h2{position:absolute;left:96px;top:205px;font-size:84px}
+.sats{position:absolute;left:96px;right:96px;top:330px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+.sats figure{margin:0}
+.sats .pic{height:380px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px}
+.sats .pic img{max-width:100%;max-height:100%;display:block}
+.sats .pic.photo img{width:100%;height:100%;object-fit:cover}
+.sats figcaption{margin-top:18px;font:400 36px/1 var(--serif);color:var(--paper)}
+.sats figcaption small{font:400 16px/1 var(--mono);color:var(--dim);margin-left:14px;letter-spacing:.08em}
+.res{position:absolute;left:96px;right:96px;top:800px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.res>div{border-top:1px solid #ffffff22;padding-top:20px}
+.res h3{font:500 14px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ember);margin-bottom:12px}
+.res .big2{font:300 60px/1 var(--serif);color:var(--paper)}
+.res .big2 small{font-size:24px;color:var(--dim)}
+.res p{font:400 16px/1.4 var(--mono);color:var(--dim);margin-top:8px}
+#s-sat .credit{position:absolute;right:100px;top:205px;font:400 13px/1 var(--mono);color:var(--faint)}
+.lims{position:absolute;left:96px;right:96px;top:260px;display:flex;flex-direction:column;gap:46px}
+.lim{display:grid;grid-template-columns:110px 1fr;gap:28px;align-items:start}
+.lim.fig{grid-template-columns:110px 1fr 330px;gap:36px}
+.lim .k{font:300 96px/.9 var(--serif);color:var(--faint)}
+.lim h3{font:400 44px/1.1 var(--serif);color:var(--paper);margin-bottom:12px}
+.lim h3 em{font-style:italic;color:var(--ember)}
+.lim p{font:300 24px/1.5 var(--sans);color:#d9d3ca;max-width:1100px}
+.lim p b{font-weight:500;color:var(--paper)}
+.lim figure img{width:100%;border-radius:4px;display:block}
+.lim figcaption{font:400 14px/1.4 var(--mono);color:var(--dim);margin-top:8px}
+#s-lim2 .lims{top:300px;gap:80px}
 #s-method .cols{position:absolute;left:96px;right:96px;top:250px;display:grid;grid-template-columns:repeat(3,1fr);gap:64px}
 #s-method h3{font:500 15px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--ember);margin-bottom:22px}
 #s-method p,#s-method li{font:300 22px/1.55 var(--sans);color:#d9d3ca}
@@ -190,6 +216,22 @@ html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font-fa
   <div class="kicker abs in" style="left:100px;top:200px">A summer morning, 10:30</div>
   <div class="big num in" style="--d:.2s"><span data-count="epochs.2024-25.uhi_intensity" data-dec="1">0</span><span class="unit">°C</span></div>
   <p class="lede in" style="--d:.6s" id="hook-lede"></p>
+</section>
+
+<section class="slide" id="s-sat" data-act="Prologue · Our satellite">
+  <div class="kicker abs in" style="left:100px;top:170px">The instrument</div>
+  <h2 class="display in" style="--d:.1s">Landsat <em>8 &amp; 9</em></h2>
+  <div class="credit in fade" style="--d:1s">Images: NASA (public domain)</div>
+  <div class="sats">
+    <figure class="in" style="--d:.3s"><div class="pic"><img src="assets/landsat8.png" alt="Landsat 8 spacecraft"></div><figcaption>Landsat 8<small>LAUNCHED 2013</small></figcaption></figure>
+    <figure class="in" style="--d:.5s"><div class="pic photo"><img src="assets/landsat9.jpg" alt="Landsat 9 in orbit over Earth"></div><figcaption>Landsat 9<small>LAUNCHED 2021</small></figcaption></figure>
+  </div>
+  <div class="res">
+    <div class="in" style="--d:.7s"><h3>Altitude</h3><div class="big2">705 <small>km</small></div><p>185 km wide strip</p></div>
+    <div class="in" style="--d:.85s"><h3>Time</h3><div class="big2">8 <small>days</small></div><p>revisit, always ~10:30</p></div>
+    <div class="in" style="--d:1s"><h3>Energy</h3><div class="big2">4 <small>bands</small></div><p>red · NIR · SWIR · thermal</p></div>
+    <div class="in" style="--d:1.15s"><h3>Distance</h3><div class="big2">30 <small>m pixels</small></div><p>thermal 100 m, resampled</p></div>
+  </div>
 </section>
 
 <section class="slide" id="s-layers" data-act="Prologue · How we looked">
@@ -356,6 +398,23 @@ html,body{height:100%;background:#000;color:var(--paper);overflow:hidden;font-fa
   <div class="take in" style="top:260px;--d:.2s"><div class="k">1</div><div class="t" id="take1"></div></div>
   <div class="take in" style="top:500px;--d:.6s"><div class="k">2</div><div class="t" id="take2"></div></div>
   <div class="take in" style="top:740px;--d:1s"><div class="k">3</div><div class="t" id="take3"></div></div>
+</section>
+
+<section class="slide" id="s-lim1" data-act="Limitations · What the satellite sees">
+  <div class="kicker abs in" style="left:100px;top:170px">Limitations · 1 of 2 · what the satellite can't see</div>
+  <div class="lims">
+    <div class="lim in" style="--d:.2s"><div class="k">1</div><div><h3>Surface, <em>not air</em></h3><p>Landsat measures how hot the <b>ground</b> is, not the air people breathe. Roofs and roads store heat and can be far hotter than the air above them, so our numbers are not what a pedestrian feels.</p></div></div>
+    <div class="lim fig in" style="--d:.5s"><div class="k">2</div><div><h3>Mornings <em>only</em></h3><p>Landsat crosses Hong Kong once a day, at about <b>10:30</b>. The air heat island is usually strongest <b>at night</b>, so a morning snapshot misses the hours that matter most for health. MODIS sees the night, but its 1 km pixels hold about <b>1,100</b> of ours, too coarse to measure with.</p></div><figure><img src="assets/modis_night.png" style="image-rendering:pixelated" alt="MODIS night LST"><figcaption>MODIS night · 1 km · pictures only</figcaption></figure></div>
+    <div class="lim in" style="--d:.8s"><div class="k">3</div><div><h3>Wet-season <em>clouds</em></h3><p>Cloud tops are colder than the ground. The cloud mask removes them, but thin cloud and cloud edges that slip through make the city read <b>cooler than it is</b>. Clouds also leave few clear days: only <b><span data-count="q1_trend.scenes_used" data-dec="0">0</span> fully clear summer scenes</b> in twelve years.</p></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-lim2" data-act="Limitations · How we read it">
+  <div class="kicker abs in" style="left:100px;top:170px">Limitations · 2 of 2 · what the method can't separate</div>
+  <div class="lims">
+    <div class="lim fig in" style="--d:.2s"><div class="k">4</div><div><h3>Green and grey <em>overlap</em></h3><p>In Hong Kong, concrete and greenery are woven together: more of one almost always means less of the other. Across all land pixels, greenness and concrete each match heat equally well (<b>r = −0.73</b> and <b>+0.73</b>) because they are near mirror images, so the model cannot cleanly split <b>how much is shade</b> and <b>how much is concrete</b>.</p></div><figure><img src="assets/ndvi_2024.png" alt="NDVI 2024"><figcaption>NDVI 2024 · the mirror image of NDBI</figcaption></figure></div>
+    <div class="lim fig in" style="--d:.6s"><div class="k">5</div><div><h3>A rough <em>Northern Metropolis</em></h3><p>There is no official planning boundary we could use, so the zone is a <b>simple rectangle</b> clipped to land. The <b>10.6 km²</b> of new building and its <b>+2.1 °C</b> are estimates for that box, not for the official plan area.</p></div><figure><img src="assets/change_nm.png" alt="Northern Metropolis change"><figcaption>Our rectangle approximation</figcaption></figure></div>
+  </div>
 </section>
 
 <section class="slide" id="s-method" data-act="Behind the pictures">
